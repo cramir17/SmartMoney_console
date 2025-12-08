@@ -1,6 +1,7 @@
 package dominio;
 
 import java.time.LocalDate;
+import java.util.Map;
 
 public class PresupuestoMensual {
     //Atributos
@@ -8,7 +9,7 @@ public class PresupuestoMensual {
     private int mes;
     private double montoTotal;
     // public montoPorCategoria => map
-
+    // private Map<CategoriaGasto, Double> montoPorCategoria;
 
    // Costructores,
 
@@ -18,7 +19,6 @@ public class PresupuestoMensual {
         this.montoTotal = montoTotal;
     }
 
-    public PresupuestoMensual() {}
 
     // Métodos
 

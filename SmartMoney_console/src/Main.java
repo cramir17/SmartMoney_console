@@ -45,13 +45,10 @@ void main() {
         } else if (valor1 == 8) {
             llenarInformacion();
         }
-
-
-
         else{
             exit = true;
         }
-        IO.println("=======================+++++++=====");
+        IO.println("======================================");
     }
     IO.println("Termina Ejecucuón");
 
@@ -64,7 +61,7 @@ private void menu() {
     IO.println("");
     IO.println("Ingrese el número del módulo al que desea continuar: ");
     IO.println("");
-    IO.println(" 1. para el Menú de Categorias");
+    IO.println(" 1. para el Menú de Categorías");
     IO.println(" 2. para registrar movimientos (ingreso/gasto)");
     IO.println(" 3. para generar un informe de movimientos de un mes");
     IO.println(" 4. para ver un resumen de gestión por mes");
@@ -162,6 +159,7 @@ private void opcionRegistrarMovimientos(){
     IO.println("Elija el Tipo (INGRESO ó GASTO): ");
     IO.println(" 1. para Ingreso");
     IO.println(" 2. para Gasto");
+    IO.println(" 3. para Cancelar y regresar al menu principal");
 
     int val = Integer.parseInt(sc.nextLine());
 
@@ -171,7 +169,11 @@ private void opcionRegistrarMovimientos(){
         tipoMovimiento = "Ingreso";
     } else if (val == 2) {
         tipoMovimiento = "Gasto";
-    } else
+    } else if (val == 3) {
+        main();
+    }
+
+    else
         System.out.print("Opción incorrecta");
 
     String tipo = tipoMovimiento;
@@ -189,7 +191,7 @@ private void opcionRegistrarMovimientos(){
     IO.println("Seleccione la categoria (el número de la opción): ");
     for (int i = 0; i < _categorias.size(); i++) {
         CategoriaGasto categoria = _categorias.get(i);
-        IO.println((i+1) + ". Nombre: " + categoria.getNombreCategoria() + ", Tipo: " + categoria.getTipoCategoria());
+        IO.println((i+1) + ".  " + categoria.getNombreCategoria() + ", Tipo: " + categoria.getTipoCategoria());
     }
 
     int opcion = Integer.parseInt(sc.nextLine());
@@ -382,10 +384,7 @@ private void configurarPresupuestoMensual() {
 
                 ResumenMensual resumen = new ResumenMensual(mov.getFecha().getYear(), mov.getFecha().getMonthValue(), totalIngreso, totalGasto, totalSaldo, totalPresupuesto);
                 _resumenes.add(resumen);
-
             }
-
-
         }
 
 
@@ -393,7 +392,6 @@ private void configurarPresupuestoMensual() {
             ResumenMensual resumen = _resumenes.get(i);
             resumen.obtenerDetalleResumen();
         }
-
     }
 
 private void llenarInformacion() {
