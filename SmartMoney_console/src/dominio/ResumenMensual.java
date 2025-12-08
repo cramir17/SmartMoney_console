@@ -11,23 +11,28 @@ public class ResumenMensual {
     double totalGastos;
     double totalSaldo;
     double presupuesoMensual;
-     Map<String, Double> gastosPorCategoria;
+    Map<String, Double> gastosPorCategoria;
+    String advertencia;
+
+
 
 
     // constructor
 
-    public ResumenMensual(int anio, int mes, double totalIngresos, double totalGastos, double totalSaldo, double presupuesoMensual) {
+    public ResumenMensual(int anio, int mes, double totalIngresos, double totalGastos, double totalSaldo, double presupuesoMensual, String advertencia) {
         this.anio = anio;
         this.mes = mes;
         this.totalIngresos = totalIngresos;
         this.totalGastos = totalGastos;
         this.totalSaldo = totalSaldo;
         this.presupuesoMensual = presupuesoMensual;
+        this.advertencia = advertencia;
     }
 
 
 
     // Getters y Setters
+
     public int getAnio() {
         return anio;
     }
@@ -65,6 +70,13 @@ public class ResumenMensual {
     }
     public void setPresupuesoMensual(double presupuesoMensual) {
         this.presupuesoMensual = presupuesoMensual;
+    }
+
+    public String getAdvertencia() {
+        return advertencia;
+    }
+    public void setAdvertencia(String advertencia) {
+        this.advertencia = advertencia;
     }
 
     // metodos

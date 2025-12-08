@@ -8,8 +8,7 @@ public class PresupuestoMensual {
     private int anio;
     private int mes;
     private double montoTotal;
-    // public montoPorCategoria => map
-    // private Map<CategoriaGasto, Double> montoPorCategoria;
+    private Map<String, Double> montoPorCategoria;
 
    // Costructores,
 
