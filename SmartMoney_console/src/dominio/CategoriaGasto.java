@@ -10,64 +10,57 @@ public class CategoriaGasto {
 
     // Atributos / variables
     private int id;
-    private List descripcion;
-    private String nombreCategoria;
-    private String tipoCategoria; // Fijo o Variable
+    private String _nombreCategoria;
+    private String _tipoCategoria; // Fijo o Variable
 
-    // Costructores, Getters, Setters
+    // Costructores
 
     public CategoriaGasto(String nombreCategoria, String tipoCategoria) {
-        this.nombreCategoria = nombreCategoria;
-        this.tipoCategoria = tipoCategoria;
+        _nombreCategoria = nombreCategoria;
+        _tipoCategoria = tipoCategoria;
     }
 
     // Metodos que accines va a ejecutar
     // void objeto () {}
 
-// separar las responsabilidades de este método. Llevarme la interacción con el usuario al main.java y reformular este metodo
+// separar las responsabilidades de este metodo. Llevarme la interacción con el usuario al main.java y reformular este metodo
     // public static registrarCategoria(String nombre, String tipoCategoria, CategoriaGasto cat) {...}
 
 
-    public static CategoriaGasto registrarCategoria() {
-        Scanner sc = new Scanner(System.in);
 
-        System.out.print("Nombre de la categoría: ");
-        String nombre = sc.nextLine();
-        System.out.print("Tipo (FIJO/VARIABLE): ");
-        String tipoCategoria = sc.nextLine();
-        CategoriaGasto cat = new CategoriaGasto(nombre, tipoCategoria);
-        System.out.println("Categoría registrada: " + cat.getCompleto());
+    public static CategoriaGasto registrarCategoria(String nombreCategoria, String tipoCategoria) {
+
+        CategoriaGasto cat = new CategoriaGasto(nombreCategoria, tipoCategoria);
+        System.out.println("Categoría registrada: " + cat.getNombreCategoria() + ", Tipo: " + cat.getTipoCategoria());
         return cat;
+
     }
 
-    public static void registrarCategoria(Scanner sc, List<CategoriaGasto> categorias) {
-        System.out.print("Nombre de la categoría: ");
-        String nombre = sc.nextLine();
-        System.out.print("Tipo (FIJO/VARIABLE): ");
-        String tipo = sc.nextLine();
-        CategoriaGasto cat = new CategoriaGasto(nombre, tipo);
-        categorias.add(cat);
-        System.out.println("Categoría registrada: " + cat);
-    }
+
 
     // Crear los Getters y los Setters para todos los atributos
-
-    public void getNombreCategoria() {
-        System.out.println("Nombre de Categoria: " + this.nombreCategoria);
+    public int getId() {
+        return id;
+    }
+    public void setId(int id) {
+        this.id = id;
     }
 
 
-    public void getTipoCategoria() {
-        System.out.println("Tipo de Categoria: " + this.tipoCategoria);
+    public String getNombreCategoria() {
+        return _nombreCategoria;
+    }
+    public void setNombreCategoria(String nombreCategoria) {
+        _nombreCategoria = nombreCategoria;
     }
 
-    public String getCompleto() {
-        return "Nombre de Categoria: " + this.nombreCategoria + ", Tipo de Categoria: " + this.tipoCategoria;
-
+    public String getTipoCategoria() {
+        return _tipoCategoria;
     }
+    public void setTipoCategoria(String tipoCategoria) {
+        _tipoCategoria = tipoCategoria;
+    }
+
 
 }
-
-
-
 

@@ -29,34 +29,11 @@ public class Movimiento {
     // Metodos que accines va a ejecutar
     // void objeto () {}
 
-    public static Movimiento registrarMovimiento() {
-        Scanner sc = new Scanner(System.in);
-
-        System.out.print("ID: ");
-        int id = Integer.parseInt(sc.nextLine());
-
-        System.out.print("Tipo: ");
-        String tipo = sc.nextLine();
-
-        System.out.print("Monto: ");
-        double monto = Double.parseDouble(sc.nextLine());
-
-        System.out.print("Fecha (YYYY-MM-DD): ");
-        LocalDate fecha = LocalDate.parse(sc.nextLine());
-
-        System.out.print("Categoría: ");
-        String nombreCategoria = sc.nextLine();
-
-        System.out.print("Tipo de categoría (Fijo/Variable): ");
-        String tipoCategoria = sc.nextLine();
-
-        CategoriaGasto categoria = new CategoriaGasto(nombreCategoria, tipoCategoria);
-
-        System.out.print("Descripción: ");
-        String descripcion = sc.nextLine();
+    public static Movimiento registrarMovimiento(int id, String tipo, double monto, LocalDate fecha,
+                                                 CategoriaGasto categoria, String descripcion) {
 
         Movimiento mov = new Movimiento(id, tipo, monto, fecha, categoria, descripcion);
-        System.out.println("Categoría registrada: " + mov.getCompleto());
+        System.out.println("Movimiento registrado: " + mov.getCompleto());
         return mov;
     }
 
@@ -64,7 +41,7 @@ public class Movimiento {
     // Getters, Setters
 
     public String getCompleto() {
-        return "ID: " + _id + ", Tipo: " + _tipo + ", Monto: " + _monto + ", Fecha: " + _fecha + ", Categoría: " + _categoria.getCompleto() + ", Descripcion: " + _descripcion;
+        return "ID: " + _id + ", Tipo: " + _tipo + ", Monto: " + _monto + ", Fecha: " + _fecha + ", Categoría: " + _categoria.getNombreCategoria() + ", Descripcion: " + _descripcion;
     }
 
     public int getId() {
@@ -103,12 +80,5 @@ public class Movimiento {
     public void setDescripcion(String descripcion) {
         _descripcion = descripcion;
     }
-
-
-
-
-        
-
-
 
 }
